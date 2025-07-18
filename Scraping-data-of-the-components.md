@@ -1,1 +1,0 @@
-# Scraping data of the components
