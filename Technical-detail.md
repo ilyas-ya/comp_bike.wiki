@@ -57,3 +57,11 @@ Mobile-first, responsive design !!!
 🔐 ****Authentication ****(Optional)
 
 User login via JWT token stocked in local storage or cookies 
+
+
+
+# Scraping data of the components
+
+# Compatibility test between the components
+
+# Interactive front end
