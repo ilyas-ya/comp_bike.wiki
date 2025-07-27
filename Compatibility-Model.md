@@ -13,8 +13,8 @@ Traverse and reason about compatibility paths programmatically
 ## Components as Nodes
 Each component (cassette, derailleur, crankset, frame, etc.) is stored as an entry in the Component model:
 
-
-`class Component(models.Model):
+```
+class Component(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     brand = models.CharField(max_length=100)
     model = models.CharField(max_length=100)
@@ -23,7 +23,8 @@ Each component (cassette, derailleur, crankset, frame, etc.) is stored as an ent
     specs = models.JSONField(default=dict)  # example: {'driver_body': 'XD', 'mount_type': 'flat'}
 
     def __str__(self):
-        return f"{self.brand} {self.model} ({self.type})"`
+        return f"{self.brand} {self.model} ({self.type})"
+```
 
 This model stores the core identity of each component, its type, speed, and specifications as a structured JSON object.
 
@@ -31,7 +32,8 @@ This model stores the core identity of each component, its type, speed, and spec
 
 The CompatibilityLink model represents a directed edge from one component to another. It also stores compatibility status and any special requirements.
 
-`class CompatibilityLink(models.Model):
+```
+class CompatibilityLink(models.Model):
     source = models.ForeignKey(Component, related_name="compatible_with", on_delete=models.CASCADE)
     target = models.ForeignKey(Component, related_name="compatible_from", on_delete=models.CASCADE)
     type = models.CharField(max_length=50)  # e.g., 'cassette_driver', 'shifter_derailleur'
@@ -62,12 +64,14 @@ This allows the app to return all compatible driver bodies and derailleurs when 
 
 ## Querying in Django
 
-`# Get all compatible links from a component
+```
+# Get all compatible links from a component
 cassette = Component.objects.get(model="XG 1275")
 edges = CompatibilityLink.objects.filter(source=cassette, status="compatible")
 
 # Get all components this one is compatible with
 compatible_components = [edge.target for edge in edges]`
+```
 
 ## Benefits of This Model
 Scalable: Easily handles thousands of components and relationships
