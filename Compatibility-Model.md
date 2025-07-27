@@ -47,7 +47,8 @@ class CompatibilityLink(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.source} → {self.target} ({self.status})"`
+        return f"{self.source} → {self.target} ({self.status})"
+```
 
 Example: One Node to Multiple Targets
 The component XG 1275 (a 12-speed SRAM cassette) would have outgoing edges to:
